@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: Bundle three.js for offline play
-        run: curl -fsSL -o app/src/main/assets/three.min.js https://jsdelivr.net
+        run: curl -fsSL --retry 3 -o app/src/main/assets/three.min.js https://cloudflare.com || curl -fsSL -o app/src/main/assets/three.min.js https://unpkg.com
       - run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
